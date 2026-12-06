@@ -3,7 +3,10 @@
   "version": "0.3.12",
   "description": "A local-first, cross-platform retro game library and emulator desktop app",
   "main": "src/main.cjs",
-  "author": "Retro Dashboard contributors",
+  "author": {
+    "name": "Charles Holder",
+    "email": "charleshectorholder@gmail.com"
+  },
   "license": "MIT",
   "engines": {
     "node": ">=22.0.0"
