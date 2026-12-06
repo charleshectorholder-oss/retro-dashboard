@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07120b">
+  <meta name="description" content="Retro Dashboard is a local-first desktop game library for your own retro game collection.">
+  <title>Retro Dashboard — Your collection, all in one place</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:title" content="Retro Dashboard — Your collection, all in one place">
+  <meta property="og:description" content="A console-inspired local game library for your own retro collection.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#top"><span class="brand-icon">R</span> RETRO<span>DASHBOARD</span></a><nav><a href="#features">FEATURES</a><a href="#systems">SYSTEMS</a><a class="nav-cta" href="#downloads">DOWNLOAD</a></nav></header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><i></i> YOUR COLLECTION • YOUR LIVING ROOM</div><h1>Game on.<br><em>All in one place.</em></h1><p>A console-inspired desktop library for the games you already own. Bring your collection together, browse it in style, and launch supported systems from one place.</p><a class="cta" href="#downloads">GET RETRO DASHBOARD <span>↘</span></a><div class="hero-meta"><span id="version">VERSION 0.3.12</span><span>WINDOWS · macOS · LINUX</span></div></div>
+      <div class="dashboard-preview" aria-label="Illustration of the Retro Dashboard game library"><div class="preview-top"><span>RETRO<span>DASHBOARD</span></span><small>MY GAMES　 RECENT　 SYSTEMS</small></div><div class="preview-hero"><div><small>YOUR COLLECTION</small><b>Game on.<br><i>All in one place.</i></b><span>YOUR GAMES, READY WHEN YOU ARE.</span></div><div class="preview-console"><b>RD</b></div></div><div class="preview-label">YOUR LIBRARY</div><div class="preview-cards"><i><b>NES</b><small>CLASSICS</small></i><i><b>SNES</b><small>16-BIT</small></i><i><b>GBA</b><small>PORTABLE</small></i><i><b>N64</b><small>3D ERA</small></i></div></div>
+      <div class="hero-orbit"></div>
+    </section>
+    <section id="features" class="features"><article><span>01 / YOUR LIBRARY</span><h2>Bring your collection.</h2><p>Add games with the file picker, drag and drop, or scan a folder you choose. Folder scans stay bounded to that folder and original game files stay where they are.</p></article><article><span>02 / CONSOLE FEEL</span><h2>Browse in style.</h2><p>A polished green-and-black dashboard with custom cover art, search, filters, sorting, and recently played.</p></article><article><span>03 / PLAY</span><h2>Launch supported systems.</h2><p>Compatible games open in a separate sandboxed emulator window, with keyboard and controller support from the emulator runtime.</p></article></section>
+    <section id="systems" class="systems"><div><div class="eyebrow"><i></i> MULTI-SYSTEM LIBRARY</div><h2>One place for<br><em>your retro games.</em></h2></div><div class="system-list"><span>NES</span><span>SNES</span><span>GB / GBC</span><span>GBA</span><span>N64</span><span>NDS</span><span>GENESIS</span><span>PLAYSTATION</span><span class="experimental">PSP · EXPERIMENTAL</span><span class="soon">DREAMCAST · COMING SOON</span></div></section>
+    <section id="downloads" class="downloads"><div class="eyebrow"><i></i> DOWNLOAD CENTER</div><h2>Get the app.</h2><p>Installer availability is read from the latest public GitHub Release. If a platform build is not published yet, its button stays disabled instead of linking to a missing file.</p><div id="releaseStatus" class="release-status" role="status">Checking release availability…</div><div class="download-grid">
+      <article class="download-card" id="windowsDownload"><div class="platform-icon">⊞</div><h3>Windows</h3><p>Windows 10 / 11 · Installer</p><a href="#" aria-disabled="true">CHECKING…</a><small class="download-note">Checking published assets…</small><div class="download-variants"></div></article>
+      <article class="download-card" id="macDownload"><div class="platform-icon">⌘</div><h3>macOS</h3><p>Intel & Apple silicon · DMG</p><a href="#" aria-disabled="true">CHECKING…</a><small class="download-note">Checking published assets…</small><div class="download-variants"></div></article>
+      <article class="download-card" id="linuxDownload"><div class="platform-icon">◉</div><h3>Linux</h3><p>AppImage / DEB · x64</p><a href="#" aria-disabled="true">CHECKING…</a><small class="download-note">Checking published assets…</small><div class="download-variants"></div></article>
+    </div><a id="releaseNotes" class="release-notes hidden" href="#" target="_blank" rel="noreferrer">VIEW RELEASE NOTES ↗</a></section>
+    <section class="local-note"><span>✓</span><div><b>LOCAL-FIRST BY DESIGN</b><p>ROM and BIOS files are referenced locally and streamed through a loopback-only connection. Retro Dashboard does not upload or distribute game files.</p></div></section>
+  </main>
+  <footer><span>RETRO DASHBOARD</span><span>Independent community project · Not affiliated with Microsoft, Nintendo, Sony, or Sega</span></footer>
+  <script src="config.js"></script><script src="site.js"></script>
+</body>
+</html>

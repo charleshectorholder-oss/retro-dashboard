@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Retro Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Retro Dashboard home"><span class="brand-orb">R</span><span>RETRO<span class="brand-thin">DASHBOARD</span></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-button active" data-view="library" aria-current="page">MY GAMES</button>
+      <button class="nav-button" data-view="recent">RECENT</button>
+      <button class="nav-button" data-view="favorites">FAVORITES</button>
+      <button class="nav-button" data-view="systems">SYSTEMS</button>
+    </nav>
+    <div class="topbar-right"><span class="live-dot"></span><span>LOCAL LIBRARY</span><button class="icon-button" id="settingsButton" aria-label="Settings" title="Settings">⚙</button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dash"></span> YOUR COLLECTION • YOUR LIVING ROOM</div>
+        <h1>Game on.<br><span>All in one place.</span></h1>
+        <p>Your retro collection, organized in one console-inspired library. Bring in your own game files, pick a title, and play on your computer.</p>
+        <div class="hero-actions">
+          <button class="primary-button" id="addTop"><span>＋</span> ADD GAMES</button>
+          <button class="outline-button" id="howButton">HOW IT WORKS</button>
+        </div>
+        <button class="continue-button hidden" id="continueButton"><span class="continue-icon">▶</span><span><small>JUMP BACK IN</small><b id="continueTitle">Continue playing</b></span><span class="continue-arrow">↗</span></button>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="hero-console"><div class="console-ridge"></div><div class="console-disc"></div><div class="console-ring"></div><div class="console-light"></div><div class="console-mark">RD</div></div>
+        <div class="floating-tile tile-one"><b>NES</b><span>CLASSIC</span></div><div class="floating-tile tile-two"><b>GBA</b><span>PORTABLE</span></div>
+        <div class="visual-caption">PRESS START TO EXPLORE <span>✦</span></div>
+      </div>
+      <div class="hero-bottom"><span>ONE LIBRARY. YOUR WHOLE COLLECTION.</span><span id="totalGames">0 GAMES ADDED</span></div>
+    </section>
+
+    <section class="stats-row" aria-label="Library statistics">
+      <div class="stat"><span class="stat-icon">▦</span><span><b id="statGames">0</b><small>GAMES IN LIBRARY</small></span></div>
+      <div class="stat"><span class="stat-icon">◈</span><span><b id="statSystems">0</b><small>SYSTEMS</small></span></div>
+      <div class="stat"><span class="stat-icon">▷</span><span><b id="statPlayed">0</b><small>GAMES PLAYED</small></span></div>
+      <div class="stat stat-local"><span class="local-shield">✓</span><span><b>ON YOUR DEVICE</b><small>GAME FILES STAY LOCAL</small></span></div>
+    </section>
+
+    <section class="collection-section">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE COLLECTION</div><h2 id="sectionTitle">Your games</h2><p id="sectionSubtitle">Your games, ready when you are.</p></div>
+        <div class="collection-tools">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Find a game..." aria-label="Search games"><button id="clearSearch" aria-label="Clear search" class="clear-search hidden">×</button></label>
+          <select id="systemFilter" aria-label="Filter by system"><option value="all">All systems</option><option value="Nintendo">Nintendo</option><option value="Sega">Sega</option><option value="PlayStation">PlayStation</option></select>
+          <select id="sortFilter" aria-label="Sort games"><option value="recent">Recently added</option><option value="name">Name A–Z</option><option value="played">Recently played</option></select>
+        </div>
+      </div>
+      <section class="drop-panel" id="dropPanel" aria-label="Import games">
+        <div class="drop-icon">＋</div><div class="drop-copy"><b>Drop your game files here</b><span>Or browse your computer. Your original files are never moved or uploaded.</span></div>
+        <div class="drop-actions"><button class="outline-button compact" id="scanFolderButton">SCAN FOLDER</button><button class="outline-button compact" id="browseButton">BROWSE FILES</button></div>
+      </section>
+      <div id="gameGrid" class="game-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="systems-section">
+      <div class="systems-heading"><div><div class="eyebrow">SUPPORTED PLATFORMS</div><h2>Choose your generation</h2></div><span>MORE SYSTEMS CAN BE ADDED OVER TIME</span></div>
+      <div class="system-pills" id="systemPills">
+        <button data-system="nes">NES</button><button data-system="snes">SNES</button><button data-system="gb">GB</button><button data-system="gbc">GBC</button><button data-system="gba">GBA</button><button data-system="n64">N64</button><button data-system="nds">NDS</button><button data-system="genesis">GENESIS</button><button data-system="ps1">PS1</button><button data-system="psp" class="experimental">PSP · EXPERIMENTAL</button><button data-system="dreamcast" class="coming">DREAMCAST · SOON</button>
+      </div>
+      <p class="systems-note">PSP uses an experimental threaded core. Dreamcast is recognized in your collection but does not have a working core in this build. Folder scans stay inside the folder you choose and skip symbolic links.</p>
+    </section>
+    <footer><span>RETRO DASHBOARD <i id="versionLabel">v0.3.12</i></span><span>LOCAL-FIRST <i>•</i> YOUR FILES STAY YOURS</span><span>EMULATORJS RUNTIME • THIRD-PARTY</span></footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="modal-card"><button class="modal-x" data-close="infoModal" aria-label="Close">×</button><div class="eyebrow">QUICK GUIDE</div><h2 id="infoTitle">Your collection, your control.</h2>
+      <p>Choose <b>Add Games</b>, use <b>Scan Folder</b> to find supported files inside a folder you select, or drop compatible files into the import area. Retro Dashboard stores game locations and details on this computer. It does not move, upload, or provide ROMs.</p>
+      <p>Supported games launch in a separate, sandboxed emulator window. The EmulatorJS runtime is downloaded from its official CDN, so launching a game requires an internet connection the first time.</p>
+      <p>PlayStation multi-track games should be imported using their <b>.cue</b> sheet with the referenced track files kept beside it. Some PlayStation games also need a BIOS file you provide.</p>
+      <p>Only use game files and BIOS files you are legally entitled to use. Retro Dashboard does not bundle games, BIOS files, or commercial artwork.</p>
+      <button class="primary-button" data-close="infoModal">GOT IT</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card settings-card"><button class="modal-x" data-close="settingsModal" aria-label="Close">×</button><div class="eyebrow">PREFERENCES</div><h2 id="settingsTitle">Settings</h2>
+      <div class="setting-row"><div><b>PlayStation BIOS</b><span>Some PS1 games need a BIOS file supplied by you.</span></div><div class="setting-actions"><button class="outline-button compact" id="clearPsxBios">CLEAR BIOS</button><button class="outline-button compact" id="addPsxBios">CHOOSE BIOS</button></div></div>
+      <div class="bios-status" id="biosStatus">No PS1 BIOS selected</div>
+      <div class="setting-row"><div><b>Controller navigation</b><span>Use the D-pad or left stick to move. A / Cross selects. B / Circle goes back.</span></div><span class="setting-tag">GAMEPAD</span></div>
+      <div class="setting-row"><div><b>Library backup</b><span>Export or restore titles, system assignments, favorites, play history, and file locations. ROMs, BIOS files, artwork, and emulator saves are not included.</span></div><div class="setting-actions"><button class="outline-button compact" id="importBackup">IMPORT BACKUP</button><button class="outline-button compact" id="exportBackup">EXPORT LIBRARY</button></div></div>
+      <div class="setting-note">BIOS files and game files stay on your computer. The emulator engine itself is loaded online from EmulatorJS.</div>
+      <button class="primary-button" data-close="settingsModal">DONE</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="modal-card details-card"><button class="modal-x" data-close="detailsModal" aria-label="Close">×</button><div class="eyebrow">GAME DETAILS</div><h2 id="detailsTitle">Game details</h2>
+      <div class="details-layout"><div class="details-cover" id="detailsCover"><span>RD</span></div><div class="details-fields">
+        <label class="field-label">DISPLAY NAME<input id="detailsName" type="text" maxlength="90" autocomplete="off"></label>
+        <label class="field-label">CONSOLE / SYSTEM<select id="detailsSystem"></select></label>
+        <div class="game-file-meta" id="detailsFileMeta"></div>
+        <div class="file-status" id="detailsFileStatus"></div>
+      </div></div>
+      <div class="details-actions"><button class="outline-button compact" id="favoriteButton" aria-pressed="false">☆ ADD TO FAVORITES</button><button class="outline-button compact" id="coverButton">CHANGE COVER</button><button class="outline-button compact" id="clearCoverButton">REMOVE COVER</button><button class="outline-button compact" id="relinkButton">LOCATE FILE</button></div>
+      <div class="details-bottom"><button class="danger-button" id="removeButton">REMOVE FROM LIBRARY</button><div><button class="outline-button compact" data-close="detailsModal">CANCEL</button><button class="primary-button" id="saveDetails">SAVE CHANGES</button><button class="primary-button" id="playDetails">▶ PLAY</button></div></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle" aria-describedby="importDescription">
+    <div class="modal-card import-card">
+      <button class="modal-x" data-close="importModal" aria-label="Close import report">×</button>
+      <div class="eyebrow">IMPORT REPORT</div>
+      <h2 id="importTitle">Import complete</h2>
+      <p id="importDescription">Your game files were checked. Original files remain in their existing locations.</p>
+      <div class="import-stats">
+        <div><b id="importAddedCount">0</b><span>ADDED</span></div>
+        <div><b id="importSkippedCount">0</b><span>SKIPPED</span></div>
+      </div>
+      <div class="import-skipped-wrap hidden" id="importSkippedWrap">
+        <h3>Files not added</h3>
+        <ul id="importSkippedList"></ul>
+        <p class="import-more hidden" id="importMore"></p>
+      </div>
+      <button class="primary-button" data-close="importModal">DONE</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
