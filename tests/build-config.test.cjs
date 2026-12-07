@@ -54,7 +54,7 @@ test('CI and release workflows use Node 22 and matching version tags', () => {
   assert.match(build, /refs\/tags/);
   assert.match(build, /GITHUB_REF_NAME !== expected/);
   assert.match(build, /softprops\/action-gh-release/);
-  assert.match(build, /permissions:\n      contents: write/);
+  assert.match(build, /permissions:\r?\n      contents: write/);
   assert.match(build, /persist-credentials: false/);
   assert.match(ci, /persist-credentials: false/);
 });
